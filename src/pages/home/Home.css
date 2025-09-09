@@ -1,0 +1,28 @@
+.home {
+    background: white;
+    gap: 5px;
+    position: relative;
+    padding: 50px 0;
+    width: 100%;
+}
+
+.home-categorycontainer{
+    width: 100%;
+    box-shadow: 0px 0px 2px gray;
+}
+
+.home-categorybar {
+    width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 20px 0px;
+
+}
+
+.Home-Container{
+    padding: 20px 0px;
+}
+

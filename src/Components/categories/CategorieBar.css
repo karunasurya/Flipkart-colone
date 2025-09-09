@@ -1,0 +1,24 @@
+.CategorieBars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+
+}
+
+.CategorieBar-img {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.CategorieBar-img img {
+  width: 100%;
+}
+
+.CategorieBar-name {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 500px;
+  padding: 4px 0;
+}
