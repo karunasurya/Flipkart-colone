@@ -1,8 +1,9 @@
 .BannerCarousel{
     width: 100%;
     height: 280px;
-    margin-top: 15px;
+    margin-top: 35px;
     position: relative;
+
 }
 .BannerCarousel-img{
     height: 280px;

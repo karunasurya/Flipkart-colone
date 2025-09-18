@@ -11,6 +11,10 @@
     width: 18%;
     text-align: center;
     padding: 10% 10px 10px 10px;
+      background-size: cover;   /* make image cover the box */
+  background-position: center; /* center the image */
+  background-repeat: no-repeat;
+  
 }
 
 .CatagoryCarousel-title{

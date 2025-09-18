@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import './Navebar.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { IoSearch } from 'react-icons/io5'
 import { MdKeyboardArrowDown } from 'react-icons/md'
 import { FaShoppingCart } from 'react-icons/fa'
@@ -12,6 +12,27 @@ import { deleteuser } from '../../slice/Slice'
 
 const Navebar = () => {
 const [isOpen,setIsOpen] = useState(false)
+
+// search bar details for search item
+
+const [searchitem,setSearchitem ] = useState('')
+
+const navigate = useNavigate()
+console.log(searchitem)
+
+const searchProduct= (e)=>{
+   const value =  e.target.value
+   setSearchitem(value)
+
+
+    if(value.trim()===''){
+        navigate('/Products')
+    }
+  
+    else{navigate (`/search?query=${searchitem}`)}
+
+}
+
 
 const user = useSelector((state)=>state.loginData.user)
 const dispatch = useDispatch()
@@ -44,8 +65,8 @@ const signOut = async ()=>{
 
 
                     <div className='navebar-search'>
-                        <input type='text' placeholder='Search for Products' className='navebar-searchbox' />
-                        <button className=' navebar-searchbtn'>  <IoSearch />  </button>
+                        <input type='text' placeholder='Search for Products' className='navebar-searchbox' value={searchitem} onChange={searchProduct} />
+                        <button className=' navebar-searchbtn' onClick={searchProduct} >  <IoSearch />  </button>
 
                         {user ?( 
                         <button className='navebar-loginbtn' onClick={signOut}>Logout</button> ): <button className='navebar-loginbtn' onClick={()=>setIsOpen(true)}> Login </button>}

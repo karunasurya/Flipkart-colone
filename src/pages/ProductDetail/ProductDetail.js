@@ -49,7 +49,7 @@ const ProductDetail = () => {
           <img src={data.image} alt='' className='proim' height={280} />
           <div className='ProductDetail-btns'>
 
-            <button className='ProductDetail-btn' onClick={addToCart}>
+            <button className='ProductDetail-btn' onClick={addToCart }>
               <FaShoppingCart /> Add to Cart
             </button>
 
@@ -76,24 +76,24 @@ const ProductDetail = () => {
         <p className='Packfee'> + ₹50 Secured Pakking fees </p>
         <p className='availableoff'> Available offers</p>
         <div className='offers'>
-          <img className='offers-img' src="https://png.cleanpng.com/downloadpng/9459c6b0d36ba10e9dca8f2e8ead0773/L3HoiHF7lQowOGY8Tac9NkmzdIW4hsk6Omg1eqo9ZEm6QYXrUMQ4PGQziNDw.png" height={20} />
+          <img className='offers-img' src="/Bannerpics/b10.png" height={20} />
           <b>Bank offer</b> 5% Cashback on Flipkart Axis Bank CardT6C
 
         </div>
 
         <div className='offers'>
-          <img className='offers-img' src="https://png.cleanpng.com/downloadpng/9459c6b0d36ba10e9dca8f2e8ead0773/L3HoiHF7lQowOGY8Tac9NkmzdIW4hsk6Omg1eqo9ZEm6QYXrUMQ4PGQziNDw.png" height={20} />
+          <img className='offers-img' src="/Bannerpics/b10.png" height={20} />
           <b>Partner offer</b> Parchese now & get a suprise cashback coupen for january / February 2023 Know More
 
         </div>
         <div className='offers'>
-          <img className='offers-img' src="https://png.cleanpng.com/downloadpng/9459c6b0d36ba10e9dca8f2e8ead0773/L3HoiHF7lQowOGY8Tac9NkmzdIW4hsk6Omg1eqo9ZEm6QYXrUMQ4PGQziNDw.png" height={20} />
+          <img className='offers-img'  src="/Bannerpics/b10.png" height={20} />
           <b>Partner offer</b> Sign uup for Flipkart pay Later and get Flipkart Gift Card worth up to  ₹500* know more
 
         </div>
 
         <div className='offers'>
-          <img className='offers-img' src="https://png.cleanpng.com/downloadpng/9459c6b0d36ba10e9dca8f2e8ead0773/L3HoiHF7lQowOGY8Tac9NkmzdIW4hsk6Omg1eqo9ZEm6QYXrUMQ4PGQziNDw.png" height={20} />
+          <img className='offers-img' src="/Bannerpics/b10.png" height={20} />
           <b>EMI starting </b> From ₹832/month View Plans
 
         </div>

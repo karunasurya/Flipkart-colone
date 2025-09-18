@@ -36,6 +36,7 @@ const getuser = async ()=>{
         <Routes>
          <Route path='/' element={<Home />} />
          <Route path='/Products' element={<Products />} />
+         <Route path='/search'  element={<Products />}/>
          <Route path='/ProductDetail/:id'  element={<ProductDetail/>} />
          <Route path='/Cart' element={<Cart /> }/>
         </Routes>

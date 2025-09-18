@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 const Cart = () => {
 
-  const [active,setActive] = useState(1)
+  const [active,setActive] = useState(0)
   const dispatch = useDispatch()
 
   const cartitems = useSelector((state)=>state.cartData.cart)
@@ -36,12 +36,12 @@ const Cart = () => {
                     <img src={item.image}/>
                   </div>
                   <div className='Cart-item-right'>
-                      <h3>{item.name}</h3>
+                      <h3>{item.title}</h3>
                       <p>
-                        {item.title} , <br/>{item.description}
+                        {item.description}
                       </p>
                       <p>
-                        {item.price}₹
+                        ₹{item.price}
                       </p>
                       <button className='Cart-item-button' onClick={()=>removeFromCart(item.id)}>
                         Remove From Cart

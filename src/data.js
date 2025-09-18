@@ -34,17 +34,18 @@ const data = {
     }
   ],
 
-banners: [
-  
-  "/Bannerpics/businessman-2521703.jpg",
-  "/Bannerpics/camera-1868776.jpg",
-  "/Bannerpics/lipstick-2585174.jpg",
-  "/Bannerpics/plastic-bottle-1080430.jpg",
-  "/Bannerpics/strawberry-dessert-2191973_1920.jpg",
-  "/Bannerpics/water-19659.jpg",
+  banners: [
+    "/Bannerpics/b8.png",
+    "/Bannerpics/b1.jpg",
+    "/Bannerpics/b4.jpg",
+    "/Bannerpics/b5.jpg",
+    "/Bannerpics/b6.jpg",
+    "/Bannerpics/b2.jpg",
+    "/Bannerpics/b3.jpg",
+    "/Bannerpics/b7.jpg",
 
-],
-  
+  ],
+
 
   // banners: [
   //  "https://rukminim2.flixcart.com/flap/128/128/image/0ff199d1bd27eb98.png",
@@ -57,7 +58,7 @@ banners: [
 
     {
       title: "Samsung Galaxy S23",
-      img: "https://rukminim2.flixcart.com/flap/128/128/image/29327f40e9c4d26b.png" ,
+      img: "https://rukminim2.flixcart.com/flap/128/128/image/29327f40e9c4d26b.png",
       price: "₹74,999",
       category: "Mobiles"
     },
@@ -69,7 +70,7 @@ banners: [
     },
     {
       title: "OnePlus 11R",
-      img:"https://rukminim2.flixcart.com/flap/128/128/image/0ff199d1bd27eb98.png",
+      img: "https://rukminim2.flixcart.com/flap/128/128/image/0ff199d1bd27eb98.png",
       price: "₹39,999",
       category: "Mobiles"
     },

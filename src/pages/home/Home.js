@@ -33,7 +33,7 @@ const Home = () => {
       <div className='ProductCarousel-comp'>
         
         <ProductCarousel
-        Bgimg="/Bannerpics/businessman-2521703.jpg"
+        Bgimg="/Bannerpics/b9.jpg"
         Title="Watercan,Toys,Foods"
         data ={data.products}
         />
