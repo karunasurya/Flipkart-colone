@@ -3,14 +3,22 @@ import './ProductDetail.css'
 import { useParams } from 'react-router-dom'
 import { FaShoppingCart } from 'react-icons/fa'
 import { AiFillThunderbolt, AiFillStar } from 'react-icons/ai'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { addUser } from '../../slice/Cartslice'
+import supabase from '../../supabase'
 
 
-const ProductDetail = () => {
-  const [data, setData] = useState({})
+const ProductDetail =() => {
+
+  const [data, setData] = useState([])
 
   const dispatch = useDispatch()
+
+
+
+  const  users = useSelector((state)=>state.loginData.user)
+
+  const user = users
 
   // let  ProductData = []   
 
@@ -25,15 +33,89 @@ const ProductDetail = () => {
         })
         setData(Ptoduct)
       })
+      
   }, [id])
 
-  console.log(data)
+  console.log("Products from data",data)
+  
 
-   function addToCart(){
-    dispatch(addUser(data))
+
+  const supaProduct = async () => {
+  if (!users) {
+    return alert("Please login first!");
   }
 
+  if (!data) {
+    return alert("Product data is missing!");
+  }
 
+  try {
+    // Check if this product is already in the user's cart
+    const { data: existingCartItem, error: fetchError } = await supabase
+      .from("cart")
+      .select("*")
+      .eq("user_id", users.id)
+      .eq("product_id", data.id)
+      .maybeSingle(); // returns null if not found
+
+    if (fetchError) {
+      console.error("Error fetching cart item:", fetchError);
+      return;
+    }
+
+    if (existingCartItem) {
+      // Product exists → increase quantity
+      const { error: updateError } = await supabase
+        .from("cart")
+        .update({ quantity: existingCartItem.quantity + 1 })
+        .eq("id", existingCartItem.id);
+
+      if (updateError) {
+        console.error("Error updating quantity:", updateError);
+      } else {
+        console.log("Quantity updated successfully!");
+      }
+    } else {
+      // Product not in cart → insert new row
+      const { error: insertError } = await supabase
+        .from("cart")
+        .insert([
+          {
+            user_id: users.id,
+            product_id: data.id,
+            name: data.title,
+            price: data.price,
+            description: data.description,
+            image_url: data.image,
+            quantity: 1,
+          },
+        ]);
+
+      if (insertError) {
+        console.error("Error inserting new cart item:", insertError);
+      } else {
+        console.log("Product added to cart successfully!");
+      }
+    }
+  } catch (err) {
+    console.error("Unexpected error:", err);
+  }
+};
+
+
+  // console.log(data)
+
+
+// useEffect(()=>{
+//    function addToCart(){
+//     dispatch(addUser(data))
+//   }
+//   addToCart()
+// },[data])
+  
+
+
+  
   return (
 
     <div className='ProductDetail'>
@@ -49,7 +131,7 @@ const ProductDetail = () => {
           <img src={data.image} alt='' className='proim' height={280} />
           <div className='ProductDetail-btns'>
 
-            <button className='ProductDetail-btn' onClick={addToCart }>
+            <button className='ProductDetail-btn' onClick={ supaProduct }>
               <FaShoppingCart /> Add to Cart
             </button>
 
